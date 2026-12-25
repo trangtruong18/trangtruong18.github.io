@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang Truong, supply chain and transportation data analyst</title>
+<meta name="description" content="Portfolio of Trang Truong, a data analyst in Ho Chi Minh City working on transportation performance, planning and automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+<script>
+/* ===== EDIT THIS PART: paste your links between the quotes ===== */
+const LINKS = {
+  email:    "",   // you@example.com
+  linkedin: "",   // https://www.linkedin.com/in/...
+  github:   "",   // https://github.com/...
+  cv:       "",   // cv.pdf (upload the file next to index.html)
+  tracker:  "",   // Streamlit app link
+  trackerCode: "" // GitHub repo link for the tracker
+};
+/* =============================================================== */
+</script>
+
+<style>
+:root{--ink:#13294B;--soft:#50617D;--pine:#0E6655;--mist:#E8F0EE;--line:#C5D2D0;--amber:#FFB81C;--paper:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+a{color:var(--pine);text-underline-offset:.2em}
+a:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1{font-weight:800;font-size:clamp(2.2rem,5.6vw,4rem);line-height:1.08;letter-spacing:-.03em;max-width:17ch;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2;letter-spacing:-.02em}
+h3{font-weight:600;font-size:1.3rem;line-height:1.35}
+p,li{max-width:66ch}
+.top{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;padding-block:1.5rem}
+.top b{font-weight:600}
+.top nav{display:flex;gap:1.25rem}
+.hero{padding-block:3rem 2rem}
+.hero p{margin-top:1.5rem;font-size:1.15rem;color:var(--soft)}
+
+/* schedule board */
+.board{background:var(--mist);margin-top:2rem;padding-block:2rem 2.25rem}
+.board h2{font-size:1.15rem;letter-spacing:0;font-weight:600}
+.axis,.track{display:grid;grid-template-columns:repeat(8,1fr)}
+.axis{margin-top:1.25rem;font-size:.85rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.row{margin-top:1rem}
+.row p{font-size:.98rem;max-width:none}
+.row span{color:var(--soft)}
+.track{position:relative;height:1.5rem;margin-top:.3rem;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12.5%)}
+.bar{position:absolute;inset-block:.2rem;background:var(--pine);left:calc(var(--s)*12.5%);width:calc((var(--e) - var(--s))*12.5%)}
+.bar.study{background:var(--ink)}
+.dot{position:absolute;top:.25rem;width:1rem;height:1rem;background:var(--amber);border:2px solid var(--ink);transform:rotate(45deg);left:calc(var(--s)*12.5%)}
+
+section.block{padding-block:4.5rem 0}
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:1rem 3rem;padding-block:2.25rem;border-bottom:1px solid var(--line)}
+.project aside{color:var(--soft);font-size:.95rem}
+.project aside p+p{margin-top:.5rem}
+.project .body>*+*{margin-top:.9rem}
+.project ul{padding-left:1.1rem}
+.project li+li{margin-top:.35rem}
+.state{color:var(--ink);font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-weight:500}
+
+/* calculator */
+.calc{background:var(--mist);padding:1.5rem;margin-top:1.5rem}
+.calc label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;font-weight:500}
+.calc output{font-variant-numeric:tabular-nums}
+.calc input{width:100%;margin:1rem 0;accent-color:var(--pine);height:1.75rem}
+.fleet{display:flex;flex-wrap:wrap;gap:.75rem;min-height:4.4rem}
+.truck{font-size:.85rem;font-variant-numeric:tabular-nums}
+.load{height:2.4rem;border:2px solid var(--ink);background:#fff}
+.load i{display:block;height:100%;background:var(--amber)}
+.calc .note{font-size:.88rem;color:var(--soft);margin-top:.75rem}
+
+.jobs{display:grid;gap:2.25rem;margin-top:2rem}
+.job ul{margin-top:.6rem;padding-left:1.1rem}
+.job .when{color:var(--soft)}
+.skills{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:.75rem 2rem;margin-top:1.75rem}
+.skills dt{font-weight:600}
+.contact{background:var(--ink);color:#fff;margin-top:5rem;padding-block:3.5rem}
+.contact a{color:var(--amber)}
+.contact p{margin-block:.75rem 1.5rem}
+.todo{border:1px dashed currentColor;padding:.1rem .5rem;font-weight:400}
+@media(max-width:44rem){
+  .project{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr;gap:.1rem}
+  .skills dd{margin-bottom:.9rem}
+  section.block{padding-top:3.5rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap top"><b>Trang Truong</b>
+  <nav aria-label="Main"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>I turn transport data into plans people can act on.</h1>
+  <p>I’m a supply chain and transportation data analyst in Ho Chi Minh City. I started in supply chain consulting, then moved into express delivery operations, where I built KPI dashboards, data pipelines and alert bots.</p>
+</div>
+
+<div class="board"><div class="wrap">
+  <h2>My schedule so far</h2>
+  <div class="axis" aria-hidden="true"><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+  <div class="row"><p>International University, VNU-HCM <span>2019 to 2023</span></p><div class="track" aria-hidden="true"><i class="bar study" style="--s:.67;--e:4.5"></i></div></div>
+  <div class="row"><p>Supply chain competitions, 2 podium finishes <span>2021 and 2022</span></p><div class="track" aria-hidden="true"><i class="dot" style="--s:2.4"></i><i class="dot" style="--s:3.4"></i></div></div>
+  <div class="row"><p>CEL Consulting <span>Aug 2022 to Jul 2025</span></p><div class="track" aria-hidden="true"><i class="bar" style="--s:3.58;--e:6.58"></i></div></div>
+  <div class="row"><p>SPX Express <span>Sep 2025 to Nov 2026</span></p><div class="track" aria-hidden="true"><i class="bar" style="--s:6.67;--e:7.92"></i></div></div>
+</div></div>
+
+<section class="wrap block" id="work">
+  <h2>Projects</h2>
+  <p style="margin-top:.75rem">Demos use synthetic data for fictional companies. No employer or client data is shown.</p>
+
+  <article class="project">
+    <aside><p class="state">Demo app built</p><p>Python, SQLite, Streamlit</p></aside>
+    <div class="body">
+      <h3>Transportation performance tracker</h3>
+      <p>Which regions are slipping, and is the cause late trucks or half-empty ones? I built and maintained a dashboard for this at SPX Express. This version recreates the idea for Lotus Linehaul, a fictional carrier.</p>
+      <ul><li>Shows on-time performance and truck occupancy in one overview</li><li>Lets you drill into a single region to find the cause</li><li>The original refreshed daily through GitHub Actions</li></ul>
+      <p class="links" data-links="tracker:Open the dashboard,trackerCode:View the code"></p>
+    </div>
+  </article>
+
+  <article class="project">
+    <aside><p class="state">Included in the tracker app</p><p>Python, SQL, language model API</p></aside>
+    <div class="body">
+      <h3>Ask the data, a KPI assistant</h3>
+      <p>Operations teams often need one number, not a whole dashboard. This assistant answers KPI questions in Vietnamese or English. It follows a chatbot I built at SPX Express as a companion to the dashboard.</p>
+      <ul><li>Has a rule-based mode that works without an AI key</li><li>Checked against 16 test questions in both languages</li></ul>
+    </div>
+  </article>
+
+  <article class="project">
+    <aside><p class="state">Try the small version here. SQL and Power BI version in progress.</p><p>SQL, Power BI</p></aside>
+    <div class="body">
+      <h3>Truck plan</h3>
+      <p>How many trucks of each size does a route need today? Too few leaves parcels behind. Too many means paying to move air.</p>
+      <div class="calc">
+        <label for="vol"><span>Parcels to move on one route</span><output id="volOut" for="vol"></output></label>
+        <input id="vol" type="range" min="500" max="20000" step="100" value="9000">
+        <div class="fleet" id="fleet"></div>
+        <p id="plan" aria-live="polite" style="margin-top:.75rem;font-weight:500"></p>
+        <p class="note">Finds the cheapest mix that fits every parcel. Assumed capacity: 5T 2,200, 8T 3,500, 15T 6,500 parcels. Assumed relative cost per trip: 1.0, 1.35, 2.1. All figures are fictional.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="project">
+    <aside><p class="state">In progress</p><p>Python</p></aside>
+    <div class="body">
+      <h3>Inventory and warehouse optimization</h3>
+      <p>How much stock should a warehouse hold, and where should it sit? An independent project inspired by the consulting work I supported.</p>
+      <ul><li>Group products by value and demand stability (ABC/XYZ)</li><li>Set safety stock and reorder points, then flag overstock and stockout risk</li><li>Place fast movers near dispatch and estimate the travel saved</li></ul>
+    </div>
+  </article>
+
+  <article class="project" style="border:0">
+    <aside><p class="state">Internal tool, described only</p><p>Python, R, Apps Script, GitHub Actions</p></aside>
+    <div class="body">
+      <h3>Idle truck bot</h3>
+      <p>I built a chat bot at SPX Express that flags idle trucks on a schedule, so the team sees them without opening a spreadsheet. An R pipeline works out why each truck is idle, and the bot posts the alert with a report image.</p>
+    </div>
+  </article>
+</section>
+
+<section class="wrap block" id="experience">
+  <h2>Experience</h2>
+  <div class="jobs">
+    <div class="job"><h3>Data analyst, Transportation, SPX Express</h3><p class="when">Sep 2025 to Nov 2026</p>
+      <ul><li>Reported and analyzed on-time, non-offload, occupancy, truck utilization and geofence KPIs across regions</li><li>Built the data pipelines, dashboard and bots behind that reporting</li><li>Worked with operations, BI and product teams</li></ul></div>
+    <div class="job"><h3>Supply chain analyst, CEL Consulting</h3><p class="when">Intern from Aug 2022, analyst from Mar 2023 to Jul 2025</p>
+      <ul><li>Supported client projects in network flow, transportation, warehouse and inventory optimization</li><li>Supported cost-to-serve and profit-to-serve analysis</li><li>Co-developed an internal guide to transportation baselines</li></ul></div>
+    <div class="job"><h3>Logistics and Supply Chain Management, International University (VNU-HCM)</h3><p class="when">2019 to 2023</p>
+      <ul><li>SCMission 2022, 1st runner-up team</li><li>Vietnam Supply Chain Analyst Challenge 2021, 2nd runner-up team</li><li>Vietnam Supply Chain Challenge 2022, top 12</li></ul></div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Analysis</dt><dd>SQL, Python (pandas), R (dplyr), Google Sheets</dd>
+    <dt>Dashboards</dt><dd>Streamlit</dd>
+    <dt>Automation</dt><dd>GitHub Actions, Google Apps Script, chat bots</dd>
+    <dt>Supply chain</dt><dd>Transportation KPIs, cost-to-serve, network and inventory analysis</dd>
+    <dt>Languages</dt><dd>Vietnamese, English</dd>
+  </dl>
+</section>
+</main>
+
+<footer class="contact" id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p>I’m looking for data analyst and planning roles in supply chain or tech.</p>
+  <p class="links" data-required data-links="email:Email me,linkedin:LinkedIn,github:GitHub,cv:Download my CV"></p>
+</div></footer>
+
+<script>
+document.querySelectorAll("[data-links]").forEach(box=>{
+  box.dataset.links.split(",").forEach(pair=>{
+    const [key,text]=pair.split(":"), url=LINKS[key];
+    if(url){const a=document.createElement("a");a.textContent=text;a.href=key==="email"?"mailto:"+url:url;box.append(a)}
+    else if("required" in box.dataset){const s=document.createElement("span");s.className="todo";s.textContent="Add link: "+key;box.append(s)}
+  });
+  if(!box.children.length)box.remove();
+});
+
+const TYPES=[["15T",6500,2.1],["8T",3500,1.35],["5T",2200,1]];
+const vol=document.getElementById("vol"),fleet=document.getElementById("fleet");
+function cheapest(v){
+  let best=null;
+  for(let a=0;a<=Math.ceil(v/6500);a++)for(let b=0;b<=Math.ceil(v/3500);b++){
+    const c=Math.max(0,Math.ceil((v-a*6500-b*3500)/2200)),cost=a*2.1+b*1.35+c,cap=a*6500+b*3500+c*2200;
+    if(!best||cost<best.cost-1e-9||(Math.abs(cost-best.cost)<1e-9&&cap<best.cap))best={n:[a,b,c],cost,cap};
+  }
+  return best;
+}
+function draw(){
+  const v=+vol.value,p=cheapest(v),fill=v/p.cap;
+  document.getElementById("volOut").textContent=v.toLocaleString("en-US");
+  fleet.replaceChildren();
+  p.n.forEach((n,i)=>{for(let k=0;k<n;k++){
+    const t=document.createElement("div");t.className="truck";
+    t.innerHTML=`<div class="load" style="width:${TYPES[i][1]/50}px"><i style="width:${fill*100}%"></i></div>${TYPES[i][0]}`;
+    fleet.append(t)}});
+  document.getElementById("plan").textContent="Send "+p.n.map((n,i)=>n?`${n} × ${TYPES[i][0]}`:"").filter(Boolean).join(" + ")+`. Trucks are ${Math.round(fill*100)}% full on average.`;
+}
+vol.addEventListener("input",draw);draw();
+</script>
+</body>
+</html>
