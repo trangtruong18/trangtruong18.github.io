@@ -14,10 +14,11 @@
 const LINKS = {
   email:    "",   // you@example.com
   linkedin: "",   // https://www.linkedin.com/in/...
-  github:   "",   // https://github.com/...
+  github:   "https://github.com/trangtruong18",   // https://github.com/...
   cv:       "",   // cv.pdf (upload the file next to index.html)
   tracker:  "",   // Streamlit app link
-  trackerCode: "" // GitHub repo link for the tracker
+  trackerCode: "", // GitHub repo link for the tracker
+  truckPlan: "https://github.com/trangtruong18/truck-plan-bigquery"
 };
 /* =============================================================== */
 </script>
@@ -137,10 +138,12 @@ section.block{padding-block:4.5rem 0}
   </article>
 
   <article class="project">
-    <aside><p class="state">Try the small version here. SQL and Power BI version in progress.</p><p>SQL, Power BI</p></aside>
+    <aside><p class="state">Finished, with a small version to try here</p><p>BigQuery SQL, Power BI</p></aside>
     <div class="body">
       <h3>Truck plan</h3>
-      <p>How many trucks of each size does a route need today? Too few leaves parcels behind. Too many means paying to move air.</p>
+      <p>How many trucks of each size does a route need today? Too few leaves parcels behind. Too many means paying to move air. I compared sending the same trucks every day with a plan that follows the forecast.</p>
+      <ul><li>With a 10% space buffer, the flexible plan costs 5.8% less in this synthetic dataset</li><li>Parcels left behind fall from 0.75% to 0.27%</li><li>The savings come from two of the four regions, so the change isn’t worth making everywhere</li></ul>
+      <p class="links" data-links="truckPlan:See the SQL and dashboard"></p>
       <div class="calc">
         <label for="vol"><span>Parcels to move on one route</span><output id="volOut" for="vol"></output></label>
         <input id="vol" type="range" min="500" max="20000" step="100" value="9000">
@@ -184,8 +187,8 @@ section.block{padding-block:4.5rem 0}
 <section class="wrap block">
   <h2>Skills</h2>
   <dl class="skills">
-    <dt>Analysis</dt><dd>SQL, Python (pandas), R (dplyr), Google Sheets</dd>
-    <dt>Dashboards</dt><dd>Streamlit</dd>
+    <dt>Analysis</dt><dd>SQL (BigQuery), Python (pandas), R (dplyr), Google Sheets</dd>
+    <dt>Dashboards</dt><dd>Streamlit, Power BI</dd>
     <dt>Automation</dt><dd>GitHub Actions, Google Apps Script, chat bots</dd>
     <dt>Supply chain</dt><dd>Transportation KPIs, cost-to-serve, network and inventory analysis</dd>
     <dt>Languages</dt><dd>Vietnamese, English</dd>
