@@ -9,19 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
 
-<script>
-/* ===== EDIT THIS PART: paste your links between the quotes ===== */
-const LINKS = {
-  email:    "",   // you@example.com
-  linkedin: "",   // https://www.linkedin.com/in/...
-  github:   "https://github.com/trangtruong18",   // https://github.com/...
-  cv:       "",   // cv.pdf (upload the file next to index.html)
-  tracker:  "",   // Streamlit app link
-  trackerCode: "", // GitHub repo link for the tracker
-  truckPlan: "https://github.com/trangtruong18/truck-plan-bigquery"
-};
-/* =============================================================== */
-</script>
+<script src="links.js"></script>
 
 <style>
 :root{--ink:#13294B;--soft:#50617D;--pine:#0E6655;--mist:#E8F0EE;--line:#C5D2D0;--amber:#FFB81C;--paper:#fff}
@@ -64,6 +52,9 @@ section.block{padding-block:4.5rem 0}
 .project li+li{margin-top:.35rem}
 .state{color:var(--ink);font-weight:500}
 .links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-weight:500}
+
+.shot{display:block}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line)}
 
 /* calculator */
 .calc{background:var(--mist);padding:1.5rem;margin-top:1.5rem}
@@ -119,17 +110,18 @@ section.block{padding-block:4.5rem 0}
   <p style="margin-top:.75rem">Demos use synthetic data for fictional companies. No employer or client data is shown.</p>
 
   <article class="project">
-    <aside><p class="state">Demo app built</p><p>Python, SQLite, Streamlit</p></aside>
+    <aside><p class="state">Finished</p><p>Python, SQLite, Streamlit</p></aside>
     <div class="body">
       <h3>Transportation performance tracker</h3>
       <p>Which regions are slipping, and is the cause late trucks or half-empty ones? I built and maintained a dashboard for this at SPX Express. This version recreates the idea for Lotus Linehaul, a fictional carrier.</p>
-      <ul><li>Shows on-time performance and truck occupancy in one overview</li><li>Lets you drill into a single region to find the cause</li><li>The original refreshed daily through GitHub Actions</li></ul>
-      <p class="links" data-links="tracker:Open the dashboard,trackerCode:View the code"></p>
+      <a class="shot" href="tracker-case-study.html"><img src="images/tracker-region.png" width="1600" height="1024" loading="lazy" alt="Region Deep Dive page: Central’s on-time rate drops sharply in October while other regions stay near 92%"></a>
+      <ul><li>Tracks six KPIs against target, by region, route, truck type and truck owner</li><li>Traces a region’s drop to its cause, such as bad weather or poor truck planning</li><li>Shows which routes run under target and where trips could be cut</li></ul>
+      <p class="links" data-links="tracker:Open the dashboard,trackerCase:Read the case study,trackerCode:View the code"></p>
     </div>
   </article>
 
   <article class="project">
-    <aside><p class="state">Included in the tracker app</p><p>Python, SQL, language model API</p></aside>
+    <aside><p class="state">Included in the tracker app</p><p>Python, optional language model mode</p></aside>
     <div class="body">
       <h3>Ask the data, a KPI assistant</h3>
       <p>Operations teams often need one number, not a whole dashboard. This assistant answers KPI questions in Vietnamese or English. It follows a chatbot I built at SPX Express as a companion to the dashboard.</p>
@@ -203,15 +195,6 @@ section.block{padding-block:4.5rem 0}
 </div></footer>
 
 <script>
-document.querySelectorAll("[data-links]").forEach(box=>{
-  box.dataset.links.split(",").forEach(pair=>{
-    const [key,text]=pair.split(":"), url=LINKS[key];
-    if(url){const a=document.createElement("a");a.textContent=text;a.href=key==="email"?"mailto:"+url:url;box.append(a)}
-    else if("required" in box.dataset){const s=document.createElement("span");s.className="todo";s.textContent="Add link: "+key;box.append(s)}
-  });
-  if(!box.children.length)box.remove();
-});
-
 const TYPES=[["15T",6500,2.1],["8T",3500,1.35],["5T",2200,1]];
 const vol=document.getElementById("vol"),fleet=document.getElementById("fleet");
 function cheapest(v){

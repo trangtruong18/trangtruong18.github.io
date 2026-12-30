@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transportation performance tracker, a case study by Trang Truong</title>
+<meta name="description" content="How I built a transportation KPI dashboard and assistant in Python and Streamlit, using synthetic data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script src="links.js"></script>
+<style>
+:root{--ink:#13294B;--soft:#50617D;--pine:#0E6655;--mist:#E8F0EE;--line:#C5D2D0;--amber:#FFB81C}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+a{color:var(--pine);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3,p,ul,figure{margin:0}
+h1{font-weight:800;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.12;letter-spacing:-.03em;max-width:20ch;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(1.4rem,2.6vw,1.8rem);line-height:1.25;letter-spacing:-.02em;margin-top:3.5rem}
+h3{font-weight:600;font-size:1.15rem;margin-top:1.75rem}
+p,li{max-width:66ch}
+main p,main ul{margin-top:.9rem}
+ul{padding-left:1.1rem}
+li+li{margin-top:.4rem}
+.top{padding-block:1.5rem 2.5rem;font-weight:500}
+.lead{font-size:1.15rem;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;margin-top:2.5rem}
+.grid img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+figcaption{margin-top:.6rem;font-size:.95rem;color:var(--soft)}
+figcaption b{color:var(--ink);font-weight:600}
+.note{background:var(--mist);padding:1.25rem 1.5rem;margin-top:2.5rem}
+.note p{margin:0}
+.end{background:var(--ink);color:#fff;margin-top:4.5rem;padding-block:2.5rem}
+.end a{color:var(--amber)}
+@media(max-width:44rem){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="wrap top"><a href="index.html#work">Back to projects</a></header>
+<main class="wrap">
+  <h1>Finding out why trucks run late or half-full</h1>
+  <p class="lead">A transportation KPI dashboard and question-answering assistant, built with Python and Streamlit.</p>
+  <p class="links" data-links="tracker:Open the dashboard,trackerCode:View the code"></p>
+
+  <div class="note"><p><b>All data here is synthetic.</b> I built the first version of this idea at SPX Express. This public version is a new build for Lotus Linehaul, a fictional carrier, and contains no company data.</p></div>
+
+  <div class="grid">
+    <figure><a href="images/tracker-overview.png"><img src="images/tracker-overview.png" width="1600" height="1024" alt="KPI Overview page with six KPI cards and the biggest gaps to target"></a><figcaption><b>KPI Overview</b> Six KPIs against target, with the biggest gaps listed first.</figcaption></figure>
+    <figure><a href="images/tracker-region.png"><img src="images/tracker-region.png" width="1600" height="1024" alt="Region Deep Dive page showing Central’s on-time rate falling in October, with weather as the main delay reason"></a><figcaption><b>Region Deep Dive</b> Central’s on-time rate in October, with the reasons for late trips.</figcaption></figure>
+    <figure><a href="images/tracker-occupancy.png"><img src="images/tracker-occupancy.png" width="1600" height="1024" alt="Occupancy page with a bubble chart of routes and a bar chart of trips that could be cut"></a><figcaption><b>Occupancy</b> Routes under the 66% target, and where trips could be cut.</figcaption></figure>
+    <figure><a href="images/tracker-ask.png"><img src="images/tracker-ask.png" width="1600" height="1024" alt="Ask the Data page answering one question in English and one in Vietnamese"></a><figcaption><b>Ask the Data</b> Questions in English or Vietnamese, with the working shown.</figcaption></figure>
+  </div>
+
+  <h2>The problem</h2>
+  <p>Operations teams ask the same questions every week. Which region missed its target? Was it weather, loading or planning? The answers often sit in several spreadsheets that don’t agree, so people spend their time finding the number instead of acting on it.</p>
+
+  <h2>What I built</h2>
+  <ul>
+    <li><b>A five-page app</b> covering KPIs, regions, volume and network, occupancy, and questions in plain language</li>
+    <li><b>Filters</b> for period, region, truck type, truck owner and route</li>
+    <li><b>An assistant</b> that answers in English or Vietnamese and shows how it got each number</li>
+    <li><b>A synthetic dataset</b> of 24,697 trips on 51 routes, from July to December 2026</li>
+  </ul>
+
+  <h2>Decisions that mattered</h2>
+  <h3>One calculation for every number</h3>
+  <p>The dashboard and the assistant share the same calculation code, so they can’t give two different answers to the same question.</p>
+  <h3>Totals first, percentages last</h3>
+  <p>Averaging daily percentages gives a quiet Sunday the same weight as a sale day. The app adds up trips and parcels first, then divides.</p>
+  <h3>The assistant looks up, it doesn’t guess</h3>
+  <p>It only chooses which figure to look up. Python does the calculation, and questions outside the data get a clear “not available”. In its free, rule-based mode it passes all 16 of my test questions, including two it should refuse.</p>
+
+  <h2>What the dashboard shows</h2>
+  <p>I planted these three patterns in the data to test whether the dashboard makes them easy to find.</p>
+  <h3>A regional drop with one clear cause</h3>
+  <p>Central’s on-time rate falls from 91.4% in September to 79.4% in October, while the other regions stay at 92.8%. Weather explains 85 of its 134 late trips, so the response is weather planning for Central, not a network-wide fix.</p>
+  <h3>Too many trucks on quiet routes</h3>
+  <p>South Province fills only 55.5% of its truck space in September. After its truck plan is corrected in October, that rises to 66.3%, with 766 trips instead of 880.</p>
+  <h3>A sale day that takes over a week to clear</h3>
+  <p>On 11 November, 11.0% of parcels are left behind, up from 0.9% the day before. The rate peaks at 15.1% the next day and doesn’t return to about 1% until 20 November. Extra trucks are needed for the days after a sale, not only the day itself.</p>
+
+  <h2>Limits, and what I’d do next</h2>
+  <ul>
+    <li><b>These aren’t business results.</b> They show how I analyze a problem, using patterns I put there.</li>
+    <li><b>The “trips to cut” figure is an upper limit.</b> It pools volume over the whole period. I’d rebuild it day by day, with delivery deadlines.</li>
+    <li><b>The free assistant matches keywords,</b> so unusual wording can confuse it. A language model mode is written but needs testing with real users.</li>
+    <li><b>I’d add alerts next,</b> so the team hears about a drop before the weekly report.</li>
+  </ul>
+
+  <h2>Tools</h2>
+  <p>Python, pandas, SQLite, Streamlit and Plotly. I used Claude, an AI assistant, to help write the code and generate the dataset.</p>
+</main>
+<footer class="end"><div class="wrap"><p class="links" data-links="tracker:Open the dashboard,trackerCode:View the code"></p><p style="margin-top:1rem"><a href="index.html#contact">Contact me</a></p></div></footer>
+</body>
+</html>
