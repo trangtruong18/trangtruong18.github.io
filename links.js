@@ -2,8 +2,8 @@
    This file is used by the homepage and the case study page. Empty links stay hidden,
    except in the Contact section, which shows a reminder. */
 const LINKS = {
-  email:       "",   // you@example.com
-  linkedin:    "",   // https://www.linkedin.com/in/...
+  email:       "truongthientrang01@gmail.com",   // you@example.com
+  linkedin:    "https://www.linkedin.com/in/thientrangtruong/",   // https://www.linkedin.com/in/...
   github:      "https://github.com/trangtruong18",
   cv:          "",   // cv.pdf (upload the file next to index.html)
   tracker:     "https://lotus-linehaul-tracker.streamlit.app/",   // https://something.streamlit.app
