@@ -71,20 +71,89 @@ section.block{padding-block:4.5rem 0}
 .load i{display:block;height:100%;background:var(--amber)}
 .calc .note{font-size:.88rem;color:var(--soft);margin-top:.75rem}
 
-.jobs{display:grid;gap:2.25rem;margin-top:2rem}
-.job ul{margin-top:.6rem;padding-left:1.1rem}
-.job li+li{margin-top:.35rem}
-.job li b{font-weight:600}
-.job .when{color:var(--soft)}
+/* experience */
+.role{margin-top:2.5rem;padding-bottom:3rem;border-bottom:1px solid var(--line)}
+.role.last{border:0;padding-bottom:0}
+.role header p{color:var(--soft)}
+.role .gist{margin-top:.9rem;font-size:1.12rem}
+.role h4{margin:2.5rem 0 0;font-weight:600;font-size:1.05rem}
+.role ul,.role ol,.edu ol{list-style:none;margin:0;padding:0}
+.num{font-weight:800;font-size:2.1rem;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+.flow{display:grid;grid-template-columns:minmax(7rem,.7fr) 4.5rem minmax(0,1.35fr) 4.5rem minmax(0,1.6fr);align-items:stretch;margin-top:2rem}
+.wire{width:100%;height:100%;min-height:15rem}
+.wire path{fill:none;stroke:var(--pine);stroke-width:2;vector-effect:non-scaling-stroke;opacity:.55}
+.src{display:grid;grid-template:1fr 1fr/1fr auto;column-gap:.75rem}
+.src .num{align-self:end}
+.src .num,.src p{grid-column:1}
+.sheets{grid-column:2;grid-row:1/3;align-self:stretch;display:grid;grid-auto-rows:1fr;align-items:center}
+.sheets i{width:1.5rem;height:.85rem;border:2px solid var(--ink);background:linear-gradient(var(--line),var(--line)) 50% 50%/100% 2px no-repeat}
+.pipe{align-self:center;background:var(--ink);color:#fff;padding:1.5rem}
+.time{margin-top:1.25rem;font-size:.9rem}
+.time div{display:grid;grid-template-columns:3.4rem 1fr;gap:0 .5rem;align-items:center;margin-top:.6rem}
+.time i{height:.9rem;background:#8FA3C0}
+.time i.now{background:var(--amber)}
+.time b{grid-column:2;font-weight:500}
+.outs{display:grid;grid-auto-rows:1fr;gap:1rem}
+.outs li{align-content:center}
+.outs li{background:var(--mist);padding:.9rem 1.1rem;font-size:.95rem;line-height:1.45}
+.outs b{display:block;font-weight:600;font-size:1.05rem}
+
+.also{display:grid;grid-template-columns:1fr 1fr;gap:.75rem 3rem;margin-top:2rem!important}
+.also b{font-weight:600}
+
+.network{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-top:2rem;background:var(--mist)}
+.network figure{margin:0;padding:1.25rem 1.5rem 1rem}
+.network svg{display:block;width:100%;height:auto;max-height:19rem}
+.network path{stroke:var(--pine);stroke-width:1;opacity:.45}
+.network .trunk{stroke-width:3;opacity:.8}
+.network circle{fill:var(--pine)}
+.network rect{fill:var(--amber);stroke:var(--ink);stroke-width:2}
+.network figcaption{font-size:.85rem;color:var(--soft);margin-top:.5rem}
+.network dl{background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:2rem 1.5rem;padding:2rem}
+.network dd{font-weight:800;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.1;letter-spacing:-.02em}
+
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:1.25rem}
+.cases>div>:first-child{height:6.25rem;margin-bottom:1rem}
+.cases .what{font-weight:600}
+.cases p:last-child{margin-top:.4rem;font-size:.95rem;color:var(--soft)}
+.slice{background:var(--line);display:flex;justify-content:flex-end}
+.slice i{width:6%;background:var(--amber);border:2px solid var(--ink)}
+.pallets{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.pallets i{background:var(--pine)}
+.role .causes{display:grid;gap:.4rem}
+.causes li{display:flex;align-items:center;background:var(--mist);border-left:5px solid var(--amber);padding:0 .8rem;font-size:.95rem;font-weight:500}
+
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2.5rem 4rem;margin-top:2rem}
+.school p{color:var(--soft)}
+.school dl{display:flex;flex-wrap:wrap;gap:1.25rem 2.25rem;margin-top:1.5rem}
+.school dd{font-weight:800;font-size:1.9rem;line-height:1.1;letter-spacing:-.02em}
+.school small{font-weight:500;font-size:1rem;letter-spacing:0}
+.school dt{color:var(--soft);font-size:.95rem}
+.awards li{display:grid;grid-template-columns:11rem 1fr;gap:.25rem 1.25rem;padding-block:.9rem;border-top:1px solid var(--line)}
+.awards li:last-child{border-bottom:1px solid var(--line)}
+.awards b{white-space:nowrap;font-weight:800;font-size:1.1rem}
+.awards b::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.7rem;background:var(--amber);border:2px solid var(--ink);transform:rotate(45deg)}
+.beyond{margin-top:2rem}
+.beyond b{font-weight:600}
+
 .skills{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:.75rem 2rem;margin-top:1.75rem}
-.skills dt{font-weight:600}
+.skills dt{font-weight:600;padding-top:.2rem}
+.skills dd{display:flex;flex-wrap:wrap;gap:.5rem}
+.skills dd span{background:var(--mist);padding:.2rem .75rem}
 .contact{background:var(--ink);color:#fff;margin-top:5rem;padding-block:3.5rem}
 .contact a{color:var(--amber)}
 .contact p{margin-block:.75rem 1.5rem}
 .todo{border:1px dashed currentColor;padding:.1rem .5rem;font-weight:400}
 @media(max-width:44rem){
   .project{grid-template-columns:1fr}
-  .facts{grid-template-columns:1fr}
+  .facts,.also,.cases,.edu,.network,.flow{grid-template-columns:1fr}
+  .flow{gap:0}
+  .wire{height:3rem;min-height:0;width:2px;margin:0 auto;background:var(--pine);opacity:.55}
+  .wire path{display:none}
+  .src{background:var(--mist);padding:1rem 1.25rem}
+  .sheets{grid-template-columns:repeat(5,auto);gap:0 .45rem}
+  .awards li{grid-template-columns:1fr}
   .skills{grid-template-columns:1fr;gap:.1rem}
   .skills dd{margin-bottom:.9rem}
   section.block{padding-top:3.5rem}
@@ -102,7 +171,7 @@ section.block{padding-block:4.5rem 0}
   <h1>I turn transport data into plans people can act on.</h1>
   <p>I’m a data analyst in Ho Chi Minh City with 4 years of experience in supply chain and logistics. I use Python, SQL and R to turn detailed operational data into dashboards, automated reports and cost-saving opportunities.</p>
   <dl class="facts">
-    <div><dt>Industries</dt><dd>FMCG, plumbing supplies, forestry, logistics</dd></div>
+    <div><dt>Industries</dt><dd>E-commerce, logistics and transportation, FMCG, plumbing supplies, forestry</dd></div>
     <div><dt>Markets</dt><dd>Vietnam, Malaysia, Thailand, Australia, New Zealand</dd></div>
     <div><dt>Project types</dt><dd>KPI dashboards and automation, distribution network optimization, process improvement</dd></div>
   </dl>
@@ -146,6 +215,8 @@ section.block{padding-block:4.5rem 0}
     <div class="body">
       <h3>Truck plan</h3>
       <p>How many trucks of each size does a route need today? Too few leaves parcels behind. Too many means paying to move air. I compared sending the same trucks every day with a plan that follows the forecast.</p>
+      <!-- Shows only when images/truck-plan-dashboard.png has been uploaded -->
+      <a class="shot" href="images/truck-plan-dashboard.png"><img src="images/truck-plan-dashboard.png" alt="Power BI dashboard comparing the fixed and flexible truck plans" onerror="this.parentElement.remove()"></a>
       <ul><li>With a 10% space buffer, the flexible plan costs 5.8% less in this synthetic dataset</li><li>Parcels left behind fall from 0.75% to 0.27%</li><li>The savings come from two of the four regions, so the change isn’t worth making everywhere</li></ul>
       <p class="links" data-links="truckPlan:See the SQL and dashboard"></p>
       <div class="calc">
@@ -169,54 +240,109 @@ section.block{padding-block:4.5rem 0}
 
 <section class="wrap block" id="experience">
   <h2>Experience</h2>
-  <div class="jobs">
-    <div class="job"><h3>Operations Solution Analyst, SPX Express (Shopee Express)</h3><p class="when">Transportation Operations Excellence, Sep 2025 to Nov 2026</p>
-      <ul>
-        <li><b>Dashboard:</b> built a self-serve Streamlit dashboard from scratch, giving 10+ users across 4 teams one place to track KPIs for 6 regional groups</li>
-        <li><b>Data pipeline:</b> combined 27 metrics from 10+ sources into one Python pipeline, cutting data preparation from a full day to 2 hours</li>
-        <li><b>AI chatbot:</b> launched a bilingual chatbot that answers KPI questions in the company chat app, and entered it in the Transportation AI Innovation Awards 2026</li>
-        <li><b>Data quality:</b> investigated KPI data errors and resolved about 50 tickets with Operations</li>
-        <li><b>Reporting:</b> delivered weekly and monthly KPI reports, 2 to 3 ad-hoc analyses a week, and 3 C-level decks in the first half of 2026</li>
-        <li><b>Training:</b> designed and taught “Python in Transportation Practice”, helping 8 colleagues automate their KPI reports</li>
-      </ul></div>
-    <div class="job"><h3>Supply Chain Analyst, CEL Consulting</h3><p class="when">Mar 2023 to Jul 2025</p>
-      <ul>
-        <li><b>Data analytics:</b> cleaned, reconciled and analyzed large SAP datasets, then built interactive charts, maps, dashboards and semi-automated reports</li>
-        <li><b>Network analysis:</b> analyzed 30+ facilities, 200+ connections, 5,000+ routes and 1,000+ SKUs</li>
-        <li><b>Transportation:</b> contributed to a team project that identified 6% annual savings through higher fill rates, renegotiated rate cards and consolidated deliveries</li>
-        <li><b>Inventory:</b> supported a study that traced excess stock to inaccurate forecasts, poor supplier delivery and port congestion</li>
-        <li><b>Warehouse:</b> collaborated on assessing 4 automation projects, covering cost, ROI and layout, to save 1,000+ pallet spaces</li>
-        <li><b>Roadmap:</b> calculated savings and costs for each initiative and combined them into one plan with priorities and milestones</li>
-        <li><b>Leadership:</b> mentored interns on 6 projects, and ranked first in public speaking training</li>
-      </ul></div>
-    <div class="job"><h3>Supply Chain Consulting Intern, CEL Consulting</h3><p class="when">Aug 2022 to Feb 2023</p>
-      <ul>
-        <li><b>Training:</b> created materials and coordinated 5 supply chain modules for 200+ leaders</li>
-        <li><b>Market research:</b> turned forestry market data into insights for client presentations</li>
-      </ul></div>
-  </div>
+
+  <article class="role">
+    <header><h3>Operations Solution Analyst, SPX Express (Shopee Express)</h3><p>Transportation Operations Excellence, Sep 2025 to Nov 2026</p></header>
+    <p class="gist">I combined scattered data into one pipeline that feeds a dashboard, a chatbot and the team’s reports.</p>
+
+    <div class="flow">
+      <div class="src">
+        <p class="num">10+</p><p>data sources</p>
+        <div class="sheets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <svg class="wire" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10C60 10 40 100 100 100"/><path d="M0 30C60 30 40 100 100 100"/><path d="M0 50C60 50 40 100 100 100"/><path d="M0 70C60 70 40 100 100 100"/><path d="M0 90C60 90 40 100 100 100"/><path d="M0 110C60 110 40 100 100 100"/><path d="M0 130C60 130 40 100 100 100"/><path d="M0 150C60 150 40 100 100 100"/><path d="M0 170C60 170 40 100 100 100"/><path d="M0 190C60 190 40 100 100 100"/></svg>
+      <div class="pipe">
+        <p class="num">1</p><p>Python pipeline, 27 metrics</p>
+        <div class="time">
+          <p>Data preparation</p>
+          <div><span>Before</span><i style="width:100%"></i><b>A full day</b></div>
+          <div><span>After</span><i class="now" style="width:25%"></i><b>2 hours</b></div>
+        </div>
+      </div>
+      <svg class="wire" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100C60 100 40 29 100 29"/><path d="M0 100C60 100 40 100 100 100"/><path d="M0 100C60 100 40 171 100 171"/></svg>
+      <ul class="outs">
+        <li><b>Streamlit dashboard</b>10+ users in 4 teams, covering 6 regional groups</li>
+        <li><b>AI chatbot</b>KPI answers in two languages, entered in the Transportation AI Innovation Awards 2026</li>
+        <li><b>Reports</b>Weekly, monthly and ad-hoc, plus 3 C-level decks in half a year</li>
+      </ul>
+    </div>
+
+    <ul class="also">
+      <li><b>About 50</b> data tickets resolved with Operations</li>
+      <li><b>8</b> colleagues trained to automate reports in my “Python in Transportation Practice” course</li>
+    </ul>
+  </article>
+
+  <article class="role">
+    <header><h3>Supply Chain Analyst, CEL Consulting</h3><p>Mar 2023 to Jul 2025</p></header>
+    <p class="gist">I cleaned and analyzed large SAP datasets to show clients how goods really moved, and where costs could come down.</p>
+
+    <div class="network">
+      <figure><svg viewBox="0 0 360 280" role="img" aria-label="Illustration of a distribution network with linked facilities"><path class="trunk" d="M70 95L190 55"/><path class="trunk" d="M70 95L165 185"/><path class="trunk" d="M70 95L60 215"/><path class="trunk" d="M190 55L300 120"/><path class="trunk" d="M190 55L165 185"/><path class="trunk" d="M300 120L165 185"/><path class="trunk" d="M300 120L275 225"/><path class="trunk" d="M165 185L275 225"/><path class="trunk" d="M165 185L60 215"/><path d="M245 235L275 225"/><path d="M245 235L165 185"/><path d="M252 129L300 120"/><path d="M252 129L190 55"/><path d="M314 62L300 120"/><path d="M314 62L190 55"/><path d="M108 219L60 215"/><path d="M108 219L165 185"/><path d="M336 171L300 120"/><path d="M336 171L275 225"/><path d="M109 38L70 95"/><path d="M109 38L190 55"/><path d="M242 91L190 55"/><path d="M242 91L300 120"/><path d="M338 24L300 120"/><path d="M338 24L190 55"/><path d="M318 265L275 225"/><path d="M318 265L300 120"/><path d="M216 260L275 225"/><path d="M216 260L165 185"/><path d="M245 181L275 225"/><path d="M245 181L165 185"/><path d="M94 173L60 215"/><path d="M94 173L165 185"/><path d="M21 226L60 215"/><path d="M21 226L70 95"/><path d="M284 30L300 120"/><path d="M284 30L190 55"/><path d="M44 23L70 95"/><path d="M44 23L190 55"/><path d="M137 167L165 185"/><path d="M137 167L60 215"/><path d="M114 146L165 185"/><path d="M114 146L70 95"/><path d="M164 141L165 185"/><path d="M164 141L190 55"/><path d="M16 183L60 215"/><path d="M16 183L70 95"/><path d="M57 131L70 95"/><path d="M57 131L60 215"/><path d="M144 94L190 55"/><path d="M144 94L70 95"/><path d="M161 21L190 55"/><path d="M161 21L70 95"/><path d="M48 259L60 215"/><path d="M48 259L165 185"/><path d="M14 68L70 95"/><path d="M14 68L60 215"/><circle cx="245" cy="235" r="4"/><circle cx="252" cy="129" r="4"/><circle cx="314" cy="62" r="4"/><circle cx="108" cy="219" r="4"/><circle cx="336" cy="171" r="4"/><circle cx="109" cy="38" r="4"/><circle cx="242" cy="91" r="4"/><circle cx="338" cy="24" r="4"/><circle cx="318" cy="265" r="4"/><circle cx="216" cy="260" r="4"/><circle cx="245" cy="181" r="4"/><circle cx="94" cy="173" r="4"/><circle cx="21" cy="226" r="4"/><circle cx="284" cy="30" r="4"/><circle cx="44" cy="23" r="4"/><circle cx="137" cy="167" r="4"/><circle cx="114" cy="146" r="4"/><circle cx="164" cy="141" r="4"/><circle cx="16" cy="183" r="4"/><circle cx="57" cy="131" r="4"/><circle cx="144" cy="94" r="4"/><circle cx="161" cy="21" r="4"/><circle cx="48" cy="259" r="4"/><circle cx="14" cy="68" r="4"/><rect x="62" y="87" width="16" height="16"/><rect x="182" y="47" width="16" height="16"/><rect x="292" y="112" width="16" height="16"/><rect x="157" y="177" width="16" height="16"/><rect x="267" y="217" width="16" height="16"/><rect x="52" y="207" width="16" height="16"/></svg><figcaption>An illustration, not a client’s real network</figcaption></figure>
+      <dl>
+        <div><dd>30+</dd><dt>facilities</dt></div>
+        <div><dd>200+</dd><dt>connections</dt></div>
+        <div><dd>5,000+</dd><dt>routes</dt></div>
+        <div><dd>1,000+</dd><dt>products (SKUs)</dt></div>
+      </dl>
+    </div>
+
+    <h4>What the team’s analysis led to</h4>
+    <div class="cases">
+      <div>
+        <div class="slice" aria-hidden="true"><i></i></div>
+        <p class="num">6%</p><p class="what">annual transport savings identified</p>
+        <p>Fuller trucks, renegotiated rate cards and combined deliveries.</p>
+      </div>
+      <div>
+        <div class="pallets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="num">1,000+</p><p class="what">pallet spaces to save</p>
+        <p>I helped assess 4 warehouse automation projects on cost, ROI and layout. Each square is 20 spaces.</p>
+      </div>
+      <div>
+        <ol class="causes"><li>Inaccurate forecasts</li><li>Poor supplier delivery</li><li>Port congestion</li></ol>
+        <p class="num">3</p><p class="what">causes of excess stock found</p>
+        <p>I supported the inventory study that traced the problem back to its sources.</p>
+      </div>
+    </div>
+
+    <ul class="also">
+      <li><b>One roadmap</b> with the cost, savings and timing of every initiative</li>
+      <li><b>6 projects</b> mentoring interns, and ranked first in public speaking training</li>
+    </ul>
+  </article>
+
+  <article class="role last">
+    <header><h3>Supply Chain Consulting Intern, CEL Consulting</h3><p>Aug 2022 to Feb 2023</p></header>
+    <p class="gist">I prepared and coordinated 5 supply chain training modules for 200+ leaders, and turned forestry market data into client presentations.</p>
+  </article>
 </section>
 
 <section class="wrap block" id="education">
   <h2>Education and awards</h2>
-  <div class="jobs">
-    <div class="job"><h3>Logistics and Supply Chain Management, International University (VNU-HCM)</h3><p class="when">Sep 2019 to Sep 2023</p>
-      <ul><li>GPA 3.43/4.0, SBA Scholarship (2022)</li><li>IELTS 7.0 (2023)</li></ul></div>
-    <div class="job"><h3>Competitions</h3><p class="when">2021 to 2022</p>
-      <ul><li>Vietnam Supply Chain Challenge, VP of Operations: top 12 in the global ranking, with the highest ROI improvement (+50%)</li><li>SCMission 2022: 1st runner-up team</li><li>Vietnam Supply Chain Analyst Challenge 2021: 2nd runner-up team</li></ul></div>
-    <div class="job"><h3>Activities</h3><p class="when">2019 to 2021</p>
-      <ul><li>AIESEC: taught English to 30+ children and ran a workshop on the UN Sustainable Development Goals</li><li>IEM Academic Club: led content for 2 logistics and career events with 200+ participants</li></ul></div>
+  <div class="edu">
+    <div class="school">
+      <h3>International University (VNU-HCM)</h3>
+      <p>Logistics and Supply Chain Management, 2019 to 2023</p>
+      <dl><div><dd>3.43<small>/4.0</small></dd><dt>GPA</dt></div><div><dd>7.0</dd><dt>IELTS (2023)</dt></div><div><dd>2022</dd><dt>SBA Scholarship</dt></div></dl>
+    </div>
+    <ol class="awards">
+      <li><b>1st runner-up</b><span>SCMission 2022, team</span></li>
+      <li><b>2nd runner-up</b><span>Vietnam Supply Chain Analyst Challenge 2021, team</span></li>
+      <li><b>Top 12</b><span>Vietnam Supply Chain Challenge 2022, global ranking. As VP of Operations, highest ROI improvement (+50%)</span></li>
+    </ol>
   </div>
+  <p class="beyond"><b>Outside class:</b> I taught English to 30+ children with AIESEC, and led content for 2 career events with 200+ participants at the IEM Academic Club.</p>
 </section>
 
 <section class="wrap block">
   <h2>Skills</h2>
   <dl class="skills">
-    <dt>Data</dt><dd>Python, SQL (BigQuery), R, Excel, VBA, Google Sheets</dd>
-    <dt>Visualization</dt><dd>Streamlit, Power BI, QGIS</dd>
-    <dt>Automation</dt><dd>GitHub Actions, Google Apps Script</dd>
-    <dt>Supply chain</dt><dd>Transportation KPIs, network, inventory and warehouse analysis</dd>
-    <dt>Languages</dt><dd>Vietnamese, English (IELTS 7.0)</dd>
+    <dt>Data</dt><dd><span>Python</span><span>SQL (BigQuery)</span><span>R</span><span>Excel</span><span>VBA</span><span>Google Sheets</span></dd>
+    <dt>Visualization</dt><dd><span>Streamlit</span><span>Power BI</span><span>QGIS</span></dd>
+    <dt>Automation</dt><dd><span>GitHub Actions</span><span>Google Apps Script</span></dd>
+    <dt>Supply chain</dt><dd><span>Transportation KPIs</span><span>Network analysis</span><span>Inventory</span><span>Warehouse</span></dd>
+    <dt>Languages</dt><dd><span>Vietnamese</span><span>English (IELTS 7.0)</span></dd>
   </dl>
 </section>
 </main>
