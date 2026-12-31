@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trang Truong, supply chain and transportation data analyst</title>
-<meta name="description" content="Portfolio of Trang Truong, a data analyst in Ho Chi Minh City working on transportation performance, planning and automation.">
+<meta name="description" content="Portfolio of Trang Truong, a data analyst in Ho Chi Minh City with 4 years of experience in supply chain and logistics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -29,6 +29,10 @@ p,li{max-width:66ch}
 .top nav{display:flex;gap:1.25rem}
 .hero{padding-block:3rem 2rem}
 .hero p{margin-top:1.5rem;font-size:1.15rem;color:var(--soft)}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem 2.5rem;margin-top:2.25rem}
+.facts dt{font-weight:600}
+.facts dd{color:var(--soft)}
 
 /* schedule board */
 .board{background:var(--mist);margin-top:2rem;padding-block:2rem 2.25rem}
@@ -69,6 +73,8 @@ section.block{padding-block:4.5rem 0}
 
 .jobs{display:grid;gap:2.25rem;margin-top:2rem}
 .job ul{margin-top:.6rem;padding-left:1.1rem}
+.job li+li{margin-top:.35rem}
+.job li b{font-weight:600}
 .job .when{color:var(--soft)}
 .skills{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:.75rem 2rem;margin-top:1.75rem}
 .skills dt{font-weight:600}
@@ -78,6 +84,7 @@ section.block{padding-block:4.5rem 0}
 .todo{border:1px dashed currentColor;padding:.1rem .5rem;font-weight:400}
 @media(max-width:44rem){
   .project{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
   .skills{grid-template-columns:1fr;gap:.1rem}
   .skills dd{margin-bottom:.9rem}
   section.block{padding-top:3.5rem}
@@ -93,7 +100,12 @@ section.block{padding-block:4.5rem 0}
 <main>
 <div class="wrap hero">
   <h1>I turn transport data into plans people can act on.</h1>
-  <p>I’m a supply chain and transportation data analyst in Ho Chi Minh City. I started in supply chain consulting, then moved into express delivery operations, where I built KPI dashboards, data pipelines and alert bots.</p>
+  <p>I’m a data analyst in Ho Chi Minh City with 4 years of experience in supply chain and logistics. I use Python, SQL and R to turn detailed operational data into dashboards, automated reports and cost-saving opportunities.</p>
+  <dl class="facts">
+    <div><dt>Industries</dt><dd>FMCG, plumbing supplies, forestry, logistics</dd></div>
+    <div><dt>Markets</dt><dd>Vietnam, Malaysia, Thailand, Australia, New Zealand</dd></div>
+    <div><dt>Project types</dt><dd>KPI dashboards and automation, distribution network optimization, process improvement</dd></div>
+  </dl>
 </div>
 
 <div class="board"><div class="wrap">
@@ -121,11 +133,11 @@ section.block{padding-block:4.5rem 0}
   </article>
 
   <article class="project">
-    <aside><p class="state">Included in the tracker app</p><p>Python, optional language model mode</p></aside>
+    <aside><p class="state">Included in the tracker app</p><p>Python</p></aside>
     <div class="body">
       <h3>Ask the data, a KPI assistant</h3>
-      <p>Operations teams often need one number, not a whole dashboard. This assistant answers KPI questions in Vietnamese or English. It follows a chatbot I built at SPX Express as a companion to the dashboard.</p>
-      <ul><li>Has a rule-based mode that works without an AI key</li><li>Checked against 16 test questions in both languages</li></ul>
+      <p>Operations teams often need one number, not a whole dashboard. This assistant answers KPI questions in Vietnamese or English. It’s a small public version of an idea I first launched at SPX Express, where I built a bilingual AI chatbot inside the company chat app.</p>
+      <ul><li>Finds the right KPI, region and period from a plain question</li><li>Shows how each number was calculated</li><li>Checked against 16 test questions in both languages</li></ul>
     </div>
   </article>
 
@@ -146,15 +158,6 @@ section.block{padding-block:4.5rem 0}
     </div>
   </article>
 
-  <article class="project">
-    <aside><p class="state">In progress</p><p>Python</p></aside>
-    <div class="body">
-      <h3>Inventory and warehouse optimization</h3>
-      <p>How much stock should a warehouse hold, and where should it sit? An independent project inspired by the consulting work I supported.</p>
-      <ul><li>Group products by value and demand stability (ABC/XYZ)</li><li>Set safety stock and reorder points, then flag overstock and stockout risk</li><li>Place fast movers near dispatch and estimate the travel saved</li></ul>
-    </div>
-  </article>
-
   <article class="project" style="border:0">
     <aside><p class="state">Internal tool, described only</p><p>Python, R, Apps Script, GitHub Actions</p></aside>
     <div class="body">
@@ -167,23 +170,53 @@ section.block{padding-block:4.5rem 0}
 <section class="wrap block" id="experience">
   <h2>Experience</h2>
   <div class="jobs">
-    <div class="job"><h3>Data analyst, Transportation, SPX Express</h3><p class="when">Sep 2025 to Nov 2026</p>
-      <ul><li>Reported and analyzed on-time, non-offload, occupancy, truck utilization and geofence KPIs across regions</li><li>Built the data pipelines, dashboard and bots behind that reporting</li><li>Worked with operations, BI and product teams</li></ul></div>
-    <div class="job"><h3>Supply chain analyst, CEL Consulting</h3><p class="when">Intern from Aug 2022, analyst from Mar 2023 to Jul 2025</p>
-      <ul><li>Supported client projects in network flow, transportation, warehouse and inventory optimization</li><li>Supported cost-to-serve and profit-to-serve analysis</li><li>Co-developed an internal guide to transportation baselines</li></ul></div>
-    <div class="job"><h3>Logistics and Supply Chain Management, International University (VNU-HCM)</h3><p class="when">2019 to 2023</p>
-      <ul><li>SCMission 2022, 1st runner-up team</li><li>Vietnam Supply Chain Analyst Challenge 2021, 2nd runner-up team</li><li>Vietnam Supply Chain Challenge 2022, top 12</li></ul></div>
+    <div class="job"><h3>Operations Solution Analyst, SPX Express (Shopee Express)</h3><p class="when">Transportation Operations Excellence, Sep 2025 to Nov 2026</p>
+      <ul>
+        <li><b>Dashboard:</b> built a self-serve Streamlit dashboard from scratch, giving 10+ users across 4 teams one place to track KPIs for 6 regional groups</li>
+        <li><b>Data pipeline:</b> combined 27 metrics from 10+ sources into one Python pipeline, cutting data preparation from a full day to 2 hours</li>
+        <li><b>AI chatbot:</b> launched a bilingual chatbot that answers KPI questions in the company chat app, and entered it in the Transportation AI Innovation Awards 2026</li>
+        <li><b>Data quality:</b> investigated KPI data errors and resolved about 50 tickets with Operations</li>
+        <li><b>Reporting:</b> delivered weekly and monthly KPI reports, 2 to 3 ad-hoc analyses a week, and 3 C-level decks in the first half of 2026</li>
+        <li><b>Training:</b> designed and taught “Python in Transportation Practice”, helping 8 colleagues automate their KPI reports</li>
+      </ul></div>
+    <div class="job"><h3>Supply Chain Analyst, CEL Consulting</h3><p class="when">Mar 2023 to Jul 2025</p>
+      <ul>
+        <li><b>Data analytics:</b> cleaned, reconciled and analyzed large SAP datasets, then built interactive charts, maps, dashboards and semi-automated reports</li>
+        <li><b>Network analysis:</b> analyzed 30+ facilities, 200+ connections, 5,000+ routes and 1,000+ SKUs</li>
+        <li><b>Transportation:</b> contributed to a team project that identified 6% annual savings through higher fill rates, renegotiated rate cards and consolidated deliveries</li>
+        <li><b>Inventory:</b> supported a study that traced excess stock to inaccurate forecasts, poor supplier delivery and port congestion</li>
+        <li><b>Warehouse:</b> collaborated on assessing 4 automation projects, covering cost, ROI and layout, to save 1,000+ pallet spaces</li>
+        <li><b>Roadmap:</b> calculated savings and costs for each initiative and combined them into one plan with priorities and milestones</li>
+        <li><b>Leadership:</b> mentored interns on 6 projects, and ranked first in public speaking training</li>
+      </ul></div>
+    <div class="job"><h3>Supply Chain Consulting Intern, CEL Consulting</h3><p class="when">Aug 2022 to Feb 2023</p>
+      <ul>
+        <li><b>Training:</b> created materials and coordinated 5 supply chain modules for 200+ leaders</li>
+        <li><b>Market research:</b> turned forestry market data into insights for client presentations</li>
+      </ul></div>
+  </div>
+</section>
+
+<section class="wrap block" id="education">
+  <h2>Education and awards</h2>
+  <div class="jobs">
+    <div class="job"><h3>Logistics and Supply Chain Management, International University (VNU-HCM)</h3><p class="when">Sep 2019 to Sep 2023</p>
+      <ul><li>GPA 3.43/4.0, SBA Scholarship (2022)</li><li>IELTS 7.0 (2023)</li></ul></div>
+    <div class="job"><h3>Competitions</h3><p class="when">2021 to 2022</p>
+      <ul><li>Vietnam Supply Chain Challenge, VP of Operations: top 12 in the global ranking, with the highest ROI improvement (+50%)</li><li>SCMission 2022: 1st runner-up team</li><li>Vietnam Supply Chain Analyst Challenge 2021: 2nd runner-up team</li></ul></div>
+    <div class="job"><h3>Activities</h3><p class="when">2019 to 2021</p>
+      <ul><li>AIESEC: taught English to 30+ children and ran a workshop on the UN Sustainable Development Goals</li><li>IEM Academic Club: led content for 2 logistics and career events with 200+ participants</li></ul></div>
   </div>
 </section>
 
 <section class="wrap block">
   <h2>Skills</h2>
   <dl class="skills">
-    <dt>Analysis</dt><dd>SQL (BigQuery), Python (pandas), R (dplyr), Google Sheets</dd>
-    <dt>Dashboards</dt><dd>Streamlit, Power BI</dd>
-    <dt>Automation</dt><dd>GitHub Actions, Google Apps Script, chat bots</dd>
-    <dt>Supply chain</dt><dd>Transportation KPIs, cost-to-serve, network and inventory analysis</dd>
-    <dt>Languages</dt><dd>Vietnamese, English</dd>
+    <dt>Data</dt><dd>Python, SQL (BigQuery), R, Excel, VBA, Google Sheets</dd>
+    <dt>Visualization</dt><dd>Streamlit, Power BI, QGIS</dd>
+    <dt>Automation</dt><dd>GitHub Actions, Google Apps Script</dd>
+    <dt>Supply chain</dt><dd>Transportation KPIs, network, inventory and warehouse analysis</dd>
+    <dt>Languages</dt><dd>Vietnamese, English (IELTS 7.0)</dd>
   </dl>
 </section>
 </main>

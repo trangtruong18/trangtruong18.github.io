@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
         a.textContent = text;
         a.href = key === "email" ? "mailto:" + url : url;
         box.append(a);
-      } else if ("required" in box.dataset) {
+      } else if ("required" in box.dataset && key !== "cv") {   // no CV yet: show nothing
         const s = document.createElement("span");
         s.className = "todo";
         s.textContent = "Add link: " + key;
